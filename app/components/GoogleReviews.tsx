@@ -44,7 +44,7 @@ export default function GoogleReviews() {
     <section className="bg-white py-12 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-4 md:gap-10">
+        <div className="flex flex-col items-center text-center md:flex-row md:items-center md:justify-center gap-4 md:gap-10">
           <div className="flex items-center space-x-2">
             {/* Google Logo */}
             <Image
@@ -60,7 +60,7 @@ export default function GoogleReviews() {
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+          <div className="flex flex-col sm:flex-row items-center space-y-3 sm:space-y-0 sm:space-x-4">
             {/* Rating Section */}
             <div className="flex items-center space-x-2">
               <span className="text-3xl md:text-4xl font-normal text-gray-900">

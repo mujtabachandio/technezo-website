@@ -126,10 +126,6 @@ function FilterSidebar({
     onFilterChange({ ...selectedFilters, [name]: num });
   };
 
-  const handleQuick = (field: 'inStockOnly' | 'featured') => {
-    onFilterChange({ ...selectedFilters, [field]: !selectedFilters[field] });
-  };
-
   return (
     <aside className="w-full md:w-1/4 p-6 border-r bg-white rounded shadow-sm">
       <div className="flex justify-between items-center mb-6">
@@ -139,31 +135,6 @@ function FilterSidebar({
         </button>
       </div>
       
-      {/* Quick */}
-      <div className="mt-6">
-        <h3 className="font-medium mb-2">Quick</h3>
-        <label className="flex items-center mb-2">
-          <input
-            type="checkbox"
-            checked={selectedFilters.inStockOnly}
-            onChange={() => handleQuick('inStockOnly')}
-            className="mr-2"
-          />{' '}
-          In Stock Only
-        </label>
-        <label className="flex items-center">
-          <input
-            type="checkbox"
-            checked={selectedFilters.featured}
-            onChange={() => handleQuick('featured')}
-            className="mr-2"
-          />{' '}
-          Featured
-        </label>
-      </div>
-
-
-
       {/* Price */}
       <div className="mb-6">
         <h3 className="font-medium mb-2">Price</h3>
