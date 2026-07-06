@@ -31,13 +31,13 @@ export default function FeaturesStrip() {
   ];
 
   return (
-    <div className="bg-white py-8 border-b">
+    <div className="bg-white py-3 md:py-4 border-b">
       <div className="paklap-container">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex flex-col md:flex-row md:flex-wrap md:justify-center gap-x-6 lg:gap-x-8 gap-y-4">
           {features.map((index) => (
             <div
               key={index.title}
-              className="flex items-center justify-center gap-4 px-6 py-3"
+              className="flex items-center justify-center gap-3 px-2 py-2"
             >
               <div className="rounded-full bg-paklap-blue/10 p-4 w-16 h-16 flex items-center justify-center">
                 <FontAwesomeIcon
