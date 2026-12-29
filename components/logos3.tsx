@@ -29,9 +29,9 @@ const Logos3 = ({
     <section className={`py-16 sm:py-24 lg:py-32 overflow-hidden ${""}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <h1 className="text-2xl font-bold sm:text-3xl lg:text-4xl text-pretty">
+          <h2 className="text-2xl font-bold sm:text-3xl lg:text-4xl text-pretty">
             {heading}
-          </h1>
+          </h2>
         </div>
 
         <div className="pt-10 md:pt-16 lg:pt-20">

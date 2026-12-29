@@ -9,6 +9,7 @@ import ProductSection from './sections/Prodcut'; // fixed typo
 import Footer from './components/Footer';
 import Review from './sections/Review';
 import Address from './sections/Address';
+import SeoContent from './sections/SeoContent';
 
 export default function Home() {
   useEffect(() => {
@@ -31,6 +32,7 @@ export default function Home() {
       {/* Elfsight Widget */}
       <div className="elfsight-app-898d2430-f5ef-4290-a471-b2948fade6ba" data-elfsight-app-lazy></div>
 
+      <SeoContent />
       <Strip />
       <Footer />
     </>

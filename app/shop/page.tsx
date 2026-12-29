@@ -794,6 +794,43 @@ export default function ShopPage() {
           )}
         </motion.div>
       </div>
-    </div>  
+
+      {/* SEO intro content */}
+      <section className="bg-white border-t border-gray-200 py-12 mt-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Used Laptops for Sale in Karachi
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed">
+              <p>
+                This page lists the used Dell, HP and Lenovo laptops
+                currently at Technezo, Shop #G38, Regal Trade Square,
+                Saddar, Karachi. Every listing shows the model, processor
+                generation, RAM, storage and price, so you can compare
+                before you visit. Business-class machines like Dell
+                Latitude, HP EliteBook and Lenovo ThinkPad are the most
+                popular choice in Karachi because they are strongly built,
+                easy to repair, and far cheaper than a new laptop with
+                similar performance.
+              </p>
+              <p>
+                Not sure which generation to pick? For online classes, MS
+                Office and everyday browsing, a Core i5 from the 6th to 8th
+                generation with 8GB RAM and an SSD is usually enough. For
+                programming or design work, look for 16GB RAM and a newer
+                generation. Use the filters above to narrow by brand,
+                generation and display size, then message us on WhatsApp
+                0333 2568818 with the model name to confirm stock and the
+                final price — used stock sells fast, and we would rather
+                confirm than have you travel to Saddar for a sold machine.
+                Every laptop can be checked in person at the shop and
+                includes our 15-day warranty.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
