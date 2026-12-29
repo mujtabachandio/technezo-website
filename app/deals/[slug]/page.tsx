@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import sanityClient from '@/sanity/lib/client';
 import { singleDealQuery } from '@/lib/queries';
 import { LaptopDeal } from '@/types/sanity';
@@ -10,6 +11,44 @@ import { format } from 'date-fns';
 type Props = {
   params: { slug: string };
 };
+
+// ─── SEO metadata ─────────────────────────────────────── //
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const fallback: Metadata = {
+    title: "Laptop Deal in Karachi",
+    description:
+      "Laptop Deal available at Technezo, Shop #G38 Regal Trade Square, Saddar, Karachi. WhatsApp 0333 2568818 for current stock and prices.",
+    alternates: { canonical: `/deals/${params.slug}` },
+  };
+  try {
+    const item = await sanityClient.fetch(
+      `*[_type == "laptopDeal" && slug.current == $slug][0]{ title, description, discountedPrice }`,
+      { slug: params.slug }
+    );
+    if (!item?.title) return fallback;
+    const price =
+      typeof item.discountedPrice === "number" && item.discountedPrice > 0
+        ? ` Price: Rs ${item.discountedPrice.toLocaleString("en-PK")}.`
+        : "";
+    const title = `${item.title} in Karachi`;
+    const description =
+      `${item.title} available at Technezo, Shop #G38 Regal Trade Square, ` +
+      `Saddar, Karachi.${price} WhatsApp 0333 2568818 to confirm stock.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/deals/${params.slug}` },
+      openGraph: { title: `${title} | Technezo`, description, url: `/deals/${params.slug}`, type: "website" },
+      twitter: { card: "summary_large_image", title: `${title} | Technezo`, description },
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 export async function generateStaticParams() {
   const slugs: { slug: { current: string } }[] = await sanityClient.fetch(`*[_type == "laptopDeal"]{slug}`);
