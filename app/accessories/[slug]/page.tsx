@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,6 +10,44 @@ import  urlFor  from '@/sanity/lib/image';
 import AddToCart from '../addtocart';
 
 type PageProps = { params: { slug: string } };
+
+// ─── SEO metadata ─────────────────────────────────────── //
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const fallback: Metadata = {
+    title: "Laptop Accessory in Karachi",
+    description:
+      "Laptop Accessory available at Technezo, Shop #G38 Regal Trade Square, Saddar, Karachi. WhatsApp 0333 2568818 for current stock and prices.",
+    alternates: { canonical: `/accessories/${params.slug}` },
+  };
+  try {
+    const item = await sanityClient.fetch(
+      `*[_type == "laptopAccessory" && slug.current == $slug][0]{ title, description, brand, price }`,
+      { slug: params.slug }
+    );
+    if (!item?.title) return fallback;
+    const price =
+      typeof item.price === "number" && item.price > 0
+        ? ` Price: Rs ${item.price.toLocaleString("en-PK")}.`
+        : "";
+    const title = `${item.title} in Karachi`;
+    const description =
+      `${item.title} available at Technezo, Shop #G38 Regal Trade Square, ` +
+      `Saddar, Karachi.${price} WhatsApp 0333 2568818 to confirm stock.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/accessories/${params.slug}` },
+      openGraph: { title: `${title} | Technezo`, description, url: `/accessories/${params.slug}`, type: "website" },
+      twitter: { card: "summary_large_image", title: `${title} | Technezo`, description },
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 export async function generateStaticParams() {
   const list: { slug: { current: string } }[] = await sanityClient.fetch(

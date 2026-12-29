@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import client from '@/sanity/lib/client'
 import urlForImage from '@/sanity/lib/image'
 import Image from 'next/image'
@@ -7,6 +8,44 @@ import Link from 'next/link'
 
 interface Props {
   params: { slug: string }
+}
+
+// ─── SEO metadata ─────────────────────────────────────── //
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const fallback: Metadata = {
+    title: "Laptop RAM in Karachi",
+    description:
+      "Laptop RAM available at Technezo, Shop #G38 Regal Trade Square, Saddar, Karachi. WhatsApp 0333 2568818 for current stock and prices.",
+    alternates: { canonical: `/ram/${params.slug}` },
+  };
+  try {
+    const item = await client.fetch(
+      `*[_type == "ram" && slug.current == $slug][0]{ title, description, brand, capacity, type, price }`,
+      { slug: params.slug }
+    );
+    if (!item?.title) return fallback;
+    const price =
+      typeof item.price === "number" && item.price > 0
+        ? ` Price: Rs ${item.price.toLocaleString("en-PK")}.`
+        : "";
+    const title = `${item.title} in Karachi`;
+    const description =
+      `${item.title} available at Technezo, Shop #G38 Regal Trade Square, ` +
+      `Saddar, Karachi.${price} WhatsApp 0333 2568818 to confirm stock.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/ram/${params.slug}` },
+      openGraph: { title: `${title} | Technezo`, description, url: `/ram/${params.slug}`, type: "website" },
+      twitter: { card: "summary_large_image", title: `${title} | Technezo`, description },
+    };
+  } catch {
+    return fallback;
+  }
 }
 
 export default async function RamDetailPage({ params }: Props) {

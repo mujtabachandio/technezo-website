@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 //dynamic product page with sanity 
 import  client  from "@/sanity/lib/client";
 import Link from "next/link";
@@ -12,6 +13,50 @@ export const revalidate = 0;
 const ImageGallery = dynamicImport(() => import("@/app/components/ImageGallery"));
 
 // ─── Static Params (SSG) ─────────────────────────────── //
+// ─── SEO metadata (model + generation + Karachi) ──────── //
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const fallback: Metadata = {
+    title: "Used Laptop in Karachi",
+    description:
+      "Used Dell, HP and Lenovo laptops in Karachi at Technezo, Saddar. WhatsApp 0333 2568818 for current stock and prices.",
+    alternates: { canonical: `/laptop/${params.slug}` },
+  };
+  try {
+    const laptop = await client.fetch(
+      `*[_type == "laptop" && slug.current == $slug][0]{
+        title, brand, model, processor, generation, ram, storage, price, available
+      }`,
+      { slug: params.slug }
+    );
+    if (!laptop?.title) return fallback;
+    const specs = [laptop.processor, laptop.generation, laptop.ram, laptop.storage]
+      .filter(Boolean)
+      .join(", ");
+    const price =
+      typeof laptop.price === "number" && laptop.price > 0
+        ? ` Price: Rs ${laptop.price.toLocaleString("en-PK")}.`
+        : "";
+    const title = `${laptop.title} in Karachi`;
+    const description =
+      `${laptop.title}${specs ? ` (${specs})` : ""} available at Technezo, ` +
+      `Shop #G38 Regal Trade Square, Saddar, Karachi.${price} ` +
+      `WhatsApp 0333 2568818 to confirm stock.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/laptop/${params.slug}` },
+      openGraph: { title: `${title} | Technezo`, description, url: `/laptop/${params.slug}`, type: "website" },
+      twitter: { card: "summary_large_image", title: `${title} | Technezo`, description },
+    };
+  } catch {
+    return fallback;
+  }
+}
+
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = await client.fetch(
     `*[_type == "laptop"]{ "slug": slug.current }`
