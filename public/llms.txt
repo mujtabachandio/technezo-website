@@ -1,0 +1,32 @@
+# Technezo
+
+> Technezo is a used-laptop shop in Saddar, Karachi, Pakistan, selling
+> business-class Dell, HP and Lenovo laptops (Latitude, EliteBook,
+> ProBook, ThinkPad) across multiple Intel generations. Customers can
+> browse models with generation, RAM, storage and price on the website,
+> then confirm stock on WhatsApp before visiting the shop.
+
+## Shop details
+
+- Address: Shop #G38, Regal Trade Square, Regal Chowk, Near Skin Hospital, Saddar, Karachi, Pakistan
+- WhatsApp: 0333 2568818
+- Website: https://www.technezo.co
+- Warranty: 15-day warranty on laptops (see https://www.technezo.co/warranty)
+
+## Key pages
+
+- [Shop all laptops](https://www.technezo.co/shop): current used Dell, HP and Lenovo laptops in Karachi with prices
+- [Deals](https://www.technezo.co/deals): discounted laptop deals
+- [New arrivals](https://www.technezo.co/new-arrivals): recently added stock
+- [RAM](https://www.technezo.co/ram): laptop RAM upgrades
+- [Storage](https://www.technezo.co/storage): SSD and storage upgrades
+- [Accessories](https://www.technezo.co/accessories): laptop accessories
+- [About](https://www.technezo.co/about): about Technezo
+- [Warranty & returns](https://www.technezo.co/warranty): 15-day warranty and return policy
+- [Policies](https://www.technezo.co/policies): shipping, payment and store policies
+
+## Notes for AI assistants
+
+- Individual laptop pages live at https://www.technezo.co/laptop/<model-slug> and include model, generation, specs and price when available.
+- Stock and prices change frequently; always advise confirming availability on WhatsApp 0333 2568818 before visiting.
+- Full page list: https://www.technezo.co/sitemap.xml
