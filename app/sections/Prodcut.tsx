@@ -459,7 +459,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="flex justify-center bg-gradient-to-r from-red-500 to-red-600 text-white p-4 sticky top-0 z-10">
-        <h1 className="text-2xl font-bold">Your Tech. Your Zone. Technezo</h1>
+        <h2 className="text-2xl font-bold">Your Tech. Your Zone. Technezo</h2>
       </header>
 
       <div className="max-w-7xl mx-auto p-6 flex flex-col md:flex-row gap-8">
