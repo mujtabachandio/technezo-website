@@ -4,6 +4,8 @@ import Link from 'next/link';
 import dynamicImport from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import LaptopBuyBox from '@/app/components/LaptopBuyBox';
+import imageUrlBuilder from '@sanity/image-url';
+import { productJsonLd, breadcrumbJsonLd } from '@/lib/seo';
 
 // Force dynamic rendering to always fetch fresh price data (bypasses SSG cache)
 export const dynamic = 'force-dynamic';
@@ -43,8 +45,7 @@ export async function generateMetadata({
         : "";
     const title = `${laptop.title} in Karachi`;
     const description =
-      `${laptop.title}${specs ? ` (${specs})` : ""} available at Technezo, ` +
-      `Shop #G38 Regal Trade Square, Saddar, Karachi.${price} ` +
+      `Used ${laptop.title} in Karachi at Technezo, Saddar.${price} ` +
       `WhatsApp 0333 2568818 to confirm stock.`;
     return {
       title,
@@ -99,8 +100,18 @@ export default async function LaptopDetailPage({ params }: { params: { slug: str
 
   if (!laptop) return notFound();
 
+  const schemaImages = (laptop.images || [])
+    .slice(0, 4)
+    .map((img: any) => {
+      try { return imageUrlBuilder(client).image(img).width(1000).url(); }
+      catch { return ""; }
+    })
+    .filter(Boolean);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(laptop, params.slug, schemaImages)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(laptop.title, params.slug)) }} />
       {/* ─── Breadcrumbs ───────────────────────── */}
       <nav className="flex items-center text-sm font-medium text-gray-500 mb-8">
         <Link href="/" className="hover:text-gray-900 transition-colors duration-200">
