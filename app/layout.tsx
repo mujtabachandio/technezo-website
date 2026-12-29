@@ -16,6 +16,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+    verification: { google: "K3r5IMERDRNWEM8zghl61RHqaOiw6a6S1BF2CeiT2u8" },
   title: {
     default: "Technezo — Used Laptops in Karachi | Dell, HP, Lenovo",
     template: "%s | Technezo",
