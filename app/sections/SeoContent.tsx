@@ -54,6 +54,7 @@ export default function SeoContent() {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
+          <h1 className="sr-only">Used Laptops in Karachi — Technezo</h1>
           <h2 className="text-3xl font-bold text-gray-900 mb-5">
             Buying a Used Laptop in Karachi — What to Know First
           </h2>
@@ -108,6 +109,27 @@ export default function SeoContent() {
               invented just to get you to the shop.
             </p>
           </div>
+
+          <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-5">
+            Laptop Buying Guides
+          </h2>
+          <ul className="list-disc pl-6 space-y-2 text-gray-700">
+            <li>
+              <a href="/guides/used-laptop-buying-guide-karachi" className="text-red-600 font-medium hover:underline">
+                Used Laptop Buying Guide for Karachi
+              </a>
+            </li>
+            <li>
+              <a href="/guides/laptop-generations-explained" className="text-red-600 font-medium hover:underline">
+                Laptop Generations Explained: 6th vs 8th vs 10th vs 11th Gen
+              </a>
+            </li>
+            <li>
+              <a href="/guides/best-used-laptops-under-50000-karachi" className="text-red-600 font-medium hover:underline">
+                Best Used Laptops Under Rs 50,000 in Karachi
+              </a>
+            </li>
+          </ul>
 
           <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-5">
             Frequently Asked Questions
