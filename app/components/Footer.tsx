@@ -19,7 +19,7 @@ export default function Footer() {
       title: 'Information',
       links: [
         { title: 'About Us', href: '/about' },
-        { title: 'Blog', href: '/blog' },
+        { title: 'Buying Guides', href: '/guides/used-laptop-buying-guide-karachi' },
         { title: 'Reviews', href: '/testimonials' },
         { title: 'FAQs', href: '/faq' }
       ]
