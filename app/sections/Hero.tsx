@@ -104,9 +104,9 @@ export default function HeroSection() {
               transition={{ duration: 0.7 }}
               className="max-w-xl text-white text-center"
             >
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+              <p className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
                 {slides[currentSlide].title} 
-              </h1>
+              </p>
               <p className="text-base sm:text-lg md:text-xl text-gray-200 mb-8">
                 {slides[currentSlide].subtitle}
               </p>

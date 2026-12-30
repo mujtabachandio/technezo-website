@@ -9,8 +9,11 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/shop", priority: 0.9 },
   { path: "/deals", priority: 0.8 },
-  { path: "/new-arrivals", priority: 0.8 },
-  { path: "/accessories", priority: 0.7 },
+  // /new-arrivals and /accessories omitted while Sanity has 0 products
+  // for them (pages still exist; re-add when stock is added).
+  { path: "/guides/used-laptop-buying-guide-karachi", priority: 0.7 },
+  { path: "/guides/laptop-generations-explained", priority: 0.7 },
+  { path: "/guides/best-used-laptops-under-50000-karachi", priority: 0.7 },
   { path: "/ram", priority: 0.6 },
   { path: "/storage", priority: 0.6 },
   { path: "/about", priority: 0.5 },
