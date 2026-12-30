@@ -16,7 +16,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-    verification: { google: "K3r5IMERDRNWEM8zghl61RHqaOiw6a6S1BF2CeiT2u8" },
+  verification: { google: "K3r5IMERDRNWEM8zghl61RHqaOiw6a6S1BF2CeiT2u8" },
   title: {
     default: "Technezo — Used Laptops in Karachi | Dell, HP, Lenovo",
     template: "%s | Technezo",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 
 // LocalBusiness structured data so Google can show the shop in local /
 // Maps-style results. Only facts already published on the site are used;
-// opening hours are omitted because the site does not publish them.
+// opening hours are from the verified Google Business Profile listing.
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ComputerStore",
@@ -82,6 +82,20 @@ const localBusinessJsonLd = {
     latitude: 24.860856,
     longitude: 67.0243043,
   },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],
+      opens: "12:30",
+      closes: "21:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Friday"],
+      opens: "14:30",
+      closes: "21:30",
+    },
+  ],
   sameAs: [
     "https://www.instagram.com/technezo_/",
     "https://www.facebook.com/profile.php?id=100092973579912",
