@@ -11,6 +11,11 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/deals", priority: 0.8 },
   // /new-arrivals and /accessories omitted while Sanity has 0 products
   // for them (pages still exist; re-add when stock is added).
+  { path: "/guides/best-laptop-shop-in-karachi", priority: 0.8 },
+  { path: "/laptop-shop-saddar-karachi", priority: 0.8 },
+  { path: "/dell-latitude-karachi", priority: 0.8 },
+  { path: "/hp-elitebook-karachi", priority: 0.8 },
+  { path: "/lenovo-thinkpad-karachi", priority: 0.8 },
   { path: "/guides/used-laptop-buying-guide-karachi", priority: 0.7 },
   { path: "/guides/laptop-generations-explained", priority: 0.7 },
   { path: "/guides/best-used-laptops-under-50000-karachi", priority: 0.7 },
