@@ -7,6 +7,10 @@ import { SITE_URL, WHATSAPP_NUMBER, SHOP_ADDRESS } from "@/lib/seo";
 
 export const GUIDES = [
   {
+    href: "/guides/best-laptop-shop-in-karachi",
+    title: "How to Choose the Best Laptop Shop in Karachi",
+  },
+  {
     href: "/guides/used-laptop-buying-guide-karachi",
     title: "Used Laptop Buying Guide for Karachi",
   },
@@ -20,7 +24,13 @@ export const GUIDES = [
   },
 ];
 
-export function articleJsonLd(title: string, description: string, path: string) {
+export function articleJsonLd(
+  title: string,
+  description: string,
+  path: string,
+  sectionLabel = "Guides",
+  sectionPath = "/guides/used-laptop-buying-guide-karachi"
+) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -43,8 +53,8 @@ export function articleJsonLd(title: string, description: string, path: string) 
           {
             "@type": "ListItem",
             position: 2,
-            name: "Guides",
-            item: `${SITE_URL}/guides/used-laptop-buying-guide-karachi`,
+            name: sectionLabel,
+            item: `${SITE_URL}${sectionPath}`,
           },
           {
             "@type": "ListItem",
@@ -75,11 +85,15 @@ export default function GuideShell({
   intro,
   jsonLd,
   children,
+  sectionLabel = "Guides",
+  sectionHref = "/guides/used-laptop-buying-guide-karachi",
 }: {
   title: string;
   intro: string;
   jsonLd: object[];
   children: React.ReactNode;
+  sectionLabel?: string;
+  sectionHref?: string;
 }) {
   return (
     <>
@@ -95,7 +109,11 @@ export default function GuideShell({
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <p className="text-sm text-gray-500 mb-3">
             <Link href="/" className="hover:text-red-600">Home</Link>
-            {" / Guides / "}
+            {" / "}
+            <Link href={sectionHref} className="hover:text-red-600">
+              {sectionLabel}
+            </Link>
+            {" / "}
             <span className="text-gray-700">{title}</span>
           </p>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-5">
