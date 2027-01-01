@@ -9,16 +9,18 @@ export default function Footer() {
       title: 'Products',
       links: [
         { title: 'Laptops', href: '/shop' },
-        { title: 'MacBooks', href: '#' },
-        { title: 'Tablets', href: '#' },
-        { title: 'External Hard Drives', href: '/accessories' },
-        { title: 'Printers', href: '#' }
+        { title: 'Dell Latitude in Karachi', href: '/dell-latitude-karachi' },
+        { title: 'HP EliteBook in Karachi', href: '/hp-elitebook-karachi' },
+        { title: 'Lenovo ThinkPad in Karachi', href: '/lenovo-thinkpad-karachi' },
+        { title: 'External Hard Drives', href: '/accessories' }
       ]
     },
     {
       title: 'Information',
       links: [
         { title: 'About Us', href: '/about' },
+        { title: 'Best Laptop Shop in Karachi', href: '/guides/best-laptop-shop-in-karachi' },
+        { title: 'Laptop Shop in Saddar', href: '/laptop-shop-saddar-karachi' },
         { title: 'Buying Guides', href: '/guides/used-laptop-buying-guide-karachi' },
         { title: 'Reviews', href: '/testimonials' },
         { title: 'FAQs', href: '/faq' }

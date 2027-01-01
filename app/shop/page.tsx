@@ -827,6 +827,29 @@ export default function ShopPage() {
                 Every laptop can be checked in person at the shop and
                 includes our 15-day warranty.
               </p>
+              <p>
+                Looking for a specific family? See{" "}
+                <a href="/dell-latitude-karachi" className="text-red-600 font-medium hover:underline">
+                  Dell Latitude
+                </a>
+                ,{" "}
+                <a href="/hp-elitebook-karachi" className="text-red-600 font-medium hover:underline">
+                  HP EliteBook
+                </a>{" "}
+                and{" "}
+                <a href="/lenovo-thinkpad-karachi" className="text-red-600 font-medium hover:underline">
+                  Lenovo ThinkPad
+                </a>{" "}
+                models in Karachi, read our guide to{" "}
+                <a href="/guides/best-laptop-shop-in-karachi" className="text-red-600 font-medium hover:underline">
+                  choosing the best laptop shop in Karachi
+                </a>
+                , or plan a visit to our{" "}
+                <a href="/laptop-shop-saddar-karachi" className="text-red-600 font-medium hover:underline">
+                  laptop shop in Saddar
+                </a>
+                .
+              </p>
             </div>
           </div>
         </div>

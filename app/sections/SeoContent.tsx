@@ -115,6 +115,11 @@ export default function SeoContent() {
           </h2>
           <ul className="list-disc pl-6 space-y-2 text-gray-700">
             <li>
+              <a href="/guides/best-laptop-shop-in-karachi" className="text-red-600 font-medium hover:underline">
+                How to Choose the Best Laptop Shop in Karachi
+              </a>
+            </li>
+            <li>
               <a href="/guides/used-laptop-buying-guide-karachi" className="text-red-600 font-medium hover:underline">
                 Used Laptop Buying Guide for Karachi
               </a>
@@ -130,6 +135,25 @@ export default function SeoContent() {
               </a>
             </li>
           </ul>
+          <p className="mt-6 text-gray-700 leading-relaxed">
+            Looking for a specific family? Browse{" "}
+            <a href="/dell-latitude-karachi" className="text-red-600 font-medium hover:underline">
+              Dell Latitude
+            </a>
+            ,{" "}
+            <a href="/hp-elitebook-karachi" className="text-red-600 font-medium hover:underline">
+              HP EliteBook
+            </a>{" "}
+            and{" "}
+            <a href="/lenovo-thinkpad-karachi" className="text-red-600 font-medium hover:underline">
+              Lenovo ThinkPad
+            </a>{" "}
+            models in Karachi, or plan your visit to our{" "}
+            <a href="/laptop-shop-saddar-karachi" className="text-red-600 font-medium hover:underline">
+              laptop shop in Saddar
+            </a>
+            .
+          </p>
 
           <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-5">
             Frequently Asked Questions
