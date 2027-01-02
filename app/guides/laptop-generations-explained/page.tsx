@@ -102,6 +102,45 @@ export default function Page() {
         lists the full set of checks.
       </p>
 
+      <h2>Every Generation From 1st to 14th</h2>
+      <p>
+        Customers ask about every generation, so here is the honest map.
+        1st, 2nd and 3rd generation laptops are now too old for smooth
+        daily use and we do not stock them regularly. 4th and 5th
+        generation models appear as budget machines — usable for classes
+        and documents with an SSD, nothing heavy. 6th and 7th generation
+        are the budget workhorses. 8th and 9th generation brought quad-core
+        Core i5 speed to business laptops and remain the value sweet spot.
+        10th and 11th generation are near-new in everyday speed. 12th
+        generation is faster again and may carry DDR5 RAM. 13th and 14th
+        generation laptops are still rare and expensive in the used market,
+        so we rarely stock them — a clean 11th or 12th generation machine
+        is usually the smarter buy.
+      </p>
+      <h2>DDR3, DDR4 and DDR5 RAM</h2>
+      <p>
+        RAM type follows generation: older budget laptops use DDR3, most
+        used business laptops we sell use DDR4, and the newest 12th
+        generation models use DDR5. For daily smoothness, capacity matters
+        more than type — 8GB minimum, 16GB comfortable — and an SSD matters
+        more than both. Some slim models have builtin (soldered) RAM that
+        cannot be upgraded, so check the listing before buying.
+      </p>
+      <h2>H and HQ Processors</h2>
+      <p>
+        The letter after the processor number matters. U means low power
+        for slim laptops and battery life. H and HQ mean high performance:
+        the chip sustains full speed under long, heavy work like rendering
+        and compiling, at the cost of battery life. Graphic designers
+        should look at our{" "}
+        <Link href="/workstation-graphic-card-laptop-karachi">
+          workstation and graphic card laptops
+        </Link>
+        ; everyone else is usually better served by a{" "}
+        <Link href="/core-i5-laptop-karachi">Core i5</Link> or{" "}
+        <Link href="/core-i7-laptop-karachi">Core i7</Link> U-series model.
+      </p>
+
       <h2>So Which Generation Should You Buy?</h2>
       <ul>
         <li>
@@ -113,7 +152,7 @@ export default function Page() {
           gen or newer, 16GB RAM if possible.
         </li>
         <li>
-          <strong>Design, content work, heavy daily use:</strong> 10th–11th
+          <strong>Design, content work, heavy daily use:</strong> 10th–12th
           gen Core i5/i7 with 16GB RAM and a large SSD.
         </li>
         <li>

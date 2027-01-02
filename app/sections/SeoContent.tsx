@@ -148,7 +148,32 @@ export default function SeoContent() {
             <a href="/lenovo-thinkpad-karachi" className="text-red-600 font-medium hover:underline">
               Lenovo ThinkPad
             </a>{" "}
-            models in Karachi, or plan your visit to our{" "}
+            models in Karachi. You can also browse by what customers ask
+            for most:{" "}
+            <a href="/hp-probook-karachi" className="text-red-600 font-medium hover:underline">
+              HP ProBook
+            </a>
+            ,{" "}
+            <a href="/touch-screen-laptop-karachi" className="text-red-600 font-medium hover:underline">
+              touch screen &amp; 2-in-1 laptops
+            </a>
+            ,{" "}
+            <a href="/workstation-graphic-card-laptop-karachi" className="text-red-600 font-medium hover:underline">
+              graphic card &amp; workstation laptops
+            </a>
+            ,{" "}
+            <a href="/core-i5-laptop-karachi" className="text-red-600 font-medium hover:underline">
+              Core i5 laptops
+            </a>
+            ,{" "}
+            <a href="/core-i7-laptop-karachi" className="text-red-600 font-medium hover:underline">
+              Core i7 laptops
+            </a>{" "}
+            and{" "}
+            <a href="/full-hd-laptop-karachi" className="text-red-600 font-medium hover:underline">
+              Full HD laptops
+            </a>
+            , or plan your visit to our{" "}
             <a href="/laptop-shop-saddar-karachi" className="text-red-600 font-medium hover:underline">
               laptop shop in Saddar
             </a>

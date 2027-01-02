@@ -20,21 +20,27 @@ export type BrandLandingProps = {
   title: string;
   description: string;
   intro: string;
-  brand: string;
-  titleMatch: string;
+  brand?: string;
+  titleMatch?: string;
+  // Phase 5: optional raw GROQ filter (with $params) for category pages
+  // that are not a single brand family, e.g. touch screen or Core i5.
+  filter?: string;
+  params?: Record<string, string>;
   familyName: string;
   children: React.ReactNode;
   faqs: { q: string; a: string }[];
 };
 
-async function getModels(brand: string, titleMatch: string): Promise<LaptopRow[]> {
+async function getModels(props: BrandLandingProps): Promise<LaptopRow[]> {
   try {
+    const condition =
+      props.filter ?? "brand == $brand && title match $titleMatch";
     const rows = await client.fetch<LaptopRow[]>(
       `*[_type == "laptop" && available == true && defined(slug.current)
-         && brand == $brand && title match $titleMatch]
+         && (${condition})]
        | order(price asc)[0...15]
        { title, "slug": slug.current, price, generation, processor, ram, storage }`,
-      { brand, titleMatch }
+      props.params ?? { brand: props.brand, titleMatch: props.titleMatch }
     );
     return (rows ?? []).filter((r) => r.slug && r.title);
   } catch {
@@ -43,7 +49,7 @@ async function getModels(brand: string, titleMatch: string): Promise<LaptopRow[]
 }
 
 export default async function BrandLanding(props: BrandLandingProps) {
-  const models = await getModels(props.brand, props.titleMatch);
+  const models = await getModels(props);
   return (
     <GuideShell
       title={props.title}

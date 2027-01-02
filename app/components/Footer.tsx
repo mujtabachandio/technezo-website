@@ -12,6 +12,12 @@ export default function Footer() {
         { title: 'Dell Latitude in Karachi', href: '/dell-latitude-karachi' },
         { title: 'HP EliteBook in Karachi', href: '/hp-elitebook-karachi' },
         { title: 'Lenovo ThinkPad in Karachi', href: '/lenovo-thinkpad-karachi' },
+        { title: 'HP ProBook in Karachi', href: '/hp-probook-karachi' },
+        { title: 'Touch Screen Laptops in Karachi', href: '/touch-screen-laptop-karachi' },
+        { title: 'Graphic Card Laptops in Karachi', href: '/workstation-graphic-card-laptop-karachi' },
+        { title: 'Core i5 Laptops in Karachi', href: '/core-i5-laptop-karachi' },
+        { title: 'Core i7 Laptops in Karachi', href: '/core-i7-laptop-karachi' },
+        { title: 'Full HD Laptops in Karachi', href: '/full-hd-laptop-karachi' },
         { title: 'External Hard Drives', href: '/accessories' }
       ]
     },
